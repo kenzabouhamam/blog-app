@@ -1,0 +1,55 @@
+<%- include('partials/header') %>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero__badge">📝 Blog Tech</div>
+  <h1 class="fade-up">Le Blog de<br /><span>Kenza</span></h1>
+  <p class="hero__sub fade-up delay-1">
+    Développement web, intelligence artificielle, algorithmes et retours d'expérience
+    d'une étudiante en master informatique.
+  </p>
+  <div class="fade-up delay-2">
+    <a href="/new" class="btn btn--primary">✏️ Écrire un article</a>
+  </div>
+</section>
+
+<!-- ARTICLES -->
+<div class="content">
+  <p class="section-label">Tous les articles (<%= posts.length %>)</p>
+
+  <% if (posts.length === 0) { %>
+    <div class="empty">
+      <p>Aucun article pour l'instant.</p>
+      <a href="/new" class="btn btn--primary" style="margin-top:1rem;">Écrire le premier ✏️</a>
+    </div>
+  <% } else { %>
+    <div class="posts-grid">
+      <% posts.forEach(function(post) { %>
+        <article class="post-card fade-up">
+          <div class="post-card__top">
+            <span class="post-card__cat"><%= post.category %></span>
+            <span class="post-card__time">⏱ <%= post.readTime %></span>
+          </div>
+          <h2 class="post-card__title">
+            <a href="/posts/<%= post.id %>"><%= post.title %></a>
+          </h2>
+          <p class="post-card__excerpt">
+            <%= post.content.substring(0, 120) %>...
+          </p>
+          <div class="post-card__footer">
+            <div class="post-card__author">
+              <div class="post-card__avatar"><%= post.author.charAt(0) %></div>
+              <div>
+                <p class="post-card__author-name"><%= post.author %></p>
+                <p class="post-card__date"><%= post.date %></p>
+              </div>
+            </div>
+            <a href="/posts/<%= post.id %>" class="post-card__link">Lire →</a>
+          </div>
+        </article>
+      <% }); %>
+    </div>
+  <% } %>
+</div>
+
+<%- include('partials/footer') %>

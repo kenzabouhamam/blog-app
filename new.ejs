@@ -1,0 +1,70 @@
+<%- include('partials/header') %>
+
+<div class="content">
+  <a href="/" class="back-btn">← Retour aux articles</a>
+
+  <div class="new-post fade-up">
+    <h1 class="new-post__title">✏️ Nouvel article</h1>
+    <p class="new-post__sub">Partage tes connaissances avec le monde !</p>
+
+    <form class="form" action="/posts" method="POST">
+
+      <div class="form__row">
+        <div class="form__group">
+          <label class="form__label" for="title">Titre *</label>
+          <input
+            class="form__input"
+            type="text"
+            id="title"
+            name="title"
+            placeholder="Titre de l'article..."
+            required
+          />
+        </div>
+        <div class="form__group">
+          <label class="form__label" for="category">Catégorie</label>
+          <select class="form__input" id="category" name="category">
+            <option value="Général">Général</option>
+            <option value="React">React</option>
+            <option value="Node.js">Node.js</option>
+            <option value="JavaScript">JavaScript</option>
+            <option value="CSS">CSS</option>
+            <option value="IA">IA</option>
+            <option value="Base de données">Base de données</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form__group">
+        <label class="form__label" for="author">Auteur</label>
+        <input
+          class="form__input"
+          type="text"
+          id="author"
+          name="author"
+          placeholder="Ton nom..."
+          value="Bouhamam Kenza"
+        />
+      </div>
+
+      <div class="form__group">
+        <label class="form__label" for="content">Contenu *</label>
+        <textarea
+          class="form__textarea form__textarea--large"
+          id="content"
+          name="content"
+          placeholder="Écris ton article ici..."
+          required
+        ></textarea>
+      </div>
+
+      <div class="form__actions">
+        <a href="/" class="btn btn--outline-dark">Annuler</a>
+        <button type="submit" class="btn btn--primary">Publier l'article →</button>
+      </div>
+
+    </form>
+  </div>
+</div>
+
+<%- include('partials/footer') %>
